@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fairpoint</title>
+  <meta name="description" content="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- ════════════════════════════════════════════════════════════════
+       SITE CONFIG — the ONLY thing that changes between Fairpoint sites.
+       The orchestrator (/fairpoint) or a re-skin replaces this block.
+       Everything below renders from it. See fairpoint-kit/spec.schema.json.
+       ════════════════════════════════════════════════════════════════ -->
+  <script type="application/json" id="site-config">
+{
+  "slug": "use-a-checklist",
+  "subdomain": "usechecklists",
+  "repo": "usechecklists",
+  "title": "Use a checklist — when a list beats your memory, and when it's just theater",
+  "metaDescription": "A 40-scenario quiz on when to use a checklist at work. The rule: consequential, repeatable, and error-prone. Miss one and a list may be overkill.",
+  "h1": "Use a checklist.",
+  "thesis": "A checklist isn't a sign you don't know your job — it's how experts stop smart people from skipping step four on autopilot. Reach for one when a task is <code>consequential</code>, <code>repeatable</code>, <em>and</em> <code>error-prone</code>. Here's when a list earns its keep, and when it's just theater.",
+  "explainerHeading": "The 30-second explainer",
+  "explainer": [
+    {
+      "h3": "Lists catch the routine miss",
+      "accent": "--purple-electric",
+      "body": "The failures a checklist prevents aren't knowledge gaps — they're the step you've done 500 times and skipped, on autopilot, the 501st."
+    },
+    {
+      "h3": "…but not everything is a list",
+      "accent": "--coral",
+      "body": "A checklist for genuinely novel or trivial work is bureaucratic theater. The skill is knowing which tasks actually earn one."
+    }
+  ],
+  "trap": "<strong>The trap:</strong> \"I've done this a hundred times, I don't need a list.\" That's <em>exactly</em> the person checklists are for. Expertise doesn't prevent the autopilot skip — it causes it. The list is insurance against your own competence, not a confession that you lack it.",
+  "quizHeading": "Quiz: checklist, memory, or neither?",
+  "choices": [
+    {
+      "key": "checklist",
+      "label": "Use a checklist",
+      "accent": "--purple-electric"
+    },
+    {
+      "key": "memory",
+      "label": "From memory — you've drilled it",
+      "accent": "--coral"
+    },
+    {
+      "key": "skip",
+      "label": "Skip it — no list needed",
+      "accent": "--muted"
+    }
+  ],
+  "breakdownLabels": {
+    "checklist": "checklist",
+    "memory": "from memory",
+    "skip": "no list"
+  },
+  "pointsPerCorrect": 100,
+  "comboStep": 1,
+  "takeaways": [
+    "Use a checklist when a task is <em>consequential, repeatable, and error-prone</em> — all three. Miss any one and a list may be overkill.",
+    "The best checklists are short <em>killer-item</em> lists — the few steps that actually get skipped — not exhaustive how-tos nobody reads.",
+    "Trained \"memory items\" beat a checklist only when stopping to read one costs more than the error it prevents — emergencies, not Tuesdays.",
+    "Novel and creative work doesn't get a checklist; it gets judgment. Don't proceduralize the parts that need a brain."
+  ],
+  "footer": {
+    "crossPromo": "https://fairpoint.website",
+    "repoUrl": "https://github.com/Paulfrazier/usechecklists"
+  },
+  "scenarios": [
+    {
+      "q": "You're pushing a release to production — the same multi-step deploy your team runs every couple of weeks.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Consequential, repeatable, and historically the place steps get skipped. Textbook checklist.",
+        "memory": "This is exactly the task where \"I know the steps\" fails — you'll skip the migration or the cache-bust the one time it matters.",
+        "skip": "A prod deploy is the opposite of skippable. The cost of one missed step is an outage."
+      }
+    },
+    {
+      "q": "A new engineer starts Monday: accounts, repo access, laptop, payroll, calendar invites, the works.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Onboarding is repeatable and every missed item is a person blocked or a security gap. List it.",
+        "memory": "You'll forget the obscure one — the VPN cert, the on-call rotation — and they'll be stuck on it day three.",
+        "skip": "Onboarding is consequential (access, equipment, pay). Skipping the list guarantees something slips."
+      }
+    },
+    {
+      "q": "Someone is leaving the company. You need to revoke their access across every system.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Offboarding is a security and compliance task where the forgotten account is the breach. List, every time.",
+        "memory": "The whole risk is the system you forget — the one prod key, the third-party SaaS login. Memory is how breaches happen.",
+        "skip": "Leaving stale access live is a genuine security hole. This always earns a list."
+      }
+    },
+    {
+      "q": "Production is hard-down and you know the exact rollback command cold. Do you open the 12-step runbook first?",
+      "correct": "memory",
+      "why": {
+        "memory": "Right. The first mitigation is a drilled \"memory item\" — every second of downtime costs more than reading a list you've memorized. Run it, then open the runbook for the rest.",
+        "checklist": "The runbook is for the recovery steps you haven't memorized — not the one command you can type in your sleep while the site burns.",
+        "skip": "You're not skipping process — you're executing the part you've trained, fast. That's a memory item, not a skip."
+      }
+    },
+    {
+      "q": "You're about to email all 40,000 customers a product announcement.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Irreversible, high-blast-radius, and easy to botch (wrong link, broken merge tag, missing unsubscribe). List it.",
+        "memory": "The broken {{first_name}} that goes to 40k inboxes is exactly the \"I forgot to test the merge\" miss a list catches.",
+        "skip": "You cannot un-send to 40,000 people. This is the highest-stakes \"use a checklist\" there is."
+      }
+    },
+    {
+      "q": "You're brainstorming names for a brand-new product, throwing ideas at a whiteboard.",
+      "correct": "skip",
+      "why": {
+        "skip": "Right. Creative, divergent, one-of-a-kind work. A checklist would only constrain the thinking it needs.",
+        "checklist": "There's no repeatable procedure for naming — proceduralizing creativity just produces boring names.",
+        "memory": "There's nothing drilled to recall here; it's pure generation. This is a no-list task, not a memory one."
+      }
+    },
+    {
+      "q": "Month-end financial close: reconcile accounts, post accruals, lock the period.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Repeatable, regulated, and a single missed entry throws the whole close. Accountants live by checklists for a reason.",
+        "memory": "Closing the books from memory is how a forgotten accrual becomes a restatement.",
+        "skip": "Financial close is consequential and audited. Skipping the list is not an option."
+      }
+    },
+    {
+      "q": "You're rotating the production database credentials — something you do roughly twice a year.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Consequential and error-prone precisely because it's <em>rare</em> — you don't do it often enough to remember every consumer of the secret.",
+        "memory": "Twice a year is far too infrequent to trust memory; you'll miss the one service still holding the old creds and take it down.",
+        "skip": "Rotating secrets wrong locks out prod. This is a list task, even though it's infrequent."
+      }
+    },
+    {
+      "q": "A live demo glitches in front of the customer and you've recovered from this exact failure before.",
+      "correct": "memory",
+      "why": {
+        "memory": "Right. You can't pull up a checklist on stage, and you've drilled this recovery. Trained reflex is the correct tool here.",
+        "checklist": "Fumbling for a doc mid-demo is worse than the glitch. If you've recovered before, do it from memory.",
+        "skip": "You're not skipping rigor — you're executing a recovery you've practiced. That's a memory item."
+      }
+    },
+    {
+      "q": "You're cutting over DNS for a domain migration during a planned window.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Rare, consequential, and full of order-dependent steps (TTLs, records, verification). Classic checklist.",
+        "memory": "DNS cutovers are infrequent and unforgiving — the forgotten MX record means email silently dies for hours.",
+        "skip": "A botched cutover takes the domain down. Always list it."
+      }
+    },
+    {
+      "q": "You're writing the messy first draft of a blog post, just getting words down.",
+      "correct": "skip",
+      "why": {
+        "skip": "Right. Drafting is generative and personal. There's no killer-item list for a first draft — that comes later, at publish time.",
+        "checklist": "A checklist belongs at the <em>publish</em> step (links, alt text, SEO), not while you're still finding the argument.",
+        "memory": "There's nothing to recall — you're creating, not executing a known procedure."
+      }
+    },
+    {
+      "q": "It's your turn to hand off on-call to the next engineer at the end of the week.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Repeatable handoff where a forgotten open incident or muted alert becomes the next person's 3am surprise. List it.",
+        "memory": "The thing you forget to mention is the thing that pages them. A short handoff checklist prevents exactly that.",
+        "skip": "On-call continuity is consequential. Skipping the handoff list drops context on the floor."
+      }
+    },
+    {
+      "q": "A P0 alarm fires at 3am and the first three triage steps are ones you've drilled dozens of times.",
+      "correct": "memory",
+      "why": {
+        "memory": "Right. The immediate, drilled triage steps are memory items — speed matters and you've practiced them. Open the runbook once the bleeding's stopped.",
+        "checklist": "Reading step-by-step instructions for actions you've automated wastes the minutes that matter most early in an incident.",
+        "skip": "You're executing trained reflexes, not skipping process. The runbook still covers the deeper diagnosis."
+      }
+    },
+    {
+      "q": "You're QA-ing a mobile app build before submitting it to the App Store.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Repeatable release gate where each missed check (permissions, crash-on-launch, version bump) can mean a rejected or broken submission. List it.",
+        "memory": "Release QA from memory is how the debug flag ships to a million phones.",
+        "skip": "App Store submissions are slow to fix and high-visibility. The pre-submit checklist is the whole point."
+      }
+    },
+    {
+      "q": "You need to rename a Slack channel. That's the entire task.",
+      "correct": "skip",
+      "why": {
+        "skip": "Right. Trivial, low-stakes, and reversible in two clicks. A checklist here is theater.",
+        "checklist": "Not every task earns a list. Renaming a channel has no failure mode worth proceduralizing.",
+        "memory": "There's nothing to recall — it's a single trivial action, not a drilled procedure."
+      }
+    },
+    {
+      "q": "You're running payroll for the team this cycle.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Repeatable, regulated, and an error hits real people's paychecks and your tax filings. List it.",
+        "memory": "Payroll from memory is how someone's hours get missed or a contractor gets paid twice.",
+        "skip": "Payroll mistakes are consequential and legally fraught. Never skip the list."
+      }
+    },
+    {
+      "q": "You're designing a feature that has no prior art — nobody here has built anything like it.",
+      "correct": "skip",
+      "why": {
+        "skip": "Right. Genuinely novel design is judgment work. There's no repeatable procedure to checklist yet.",
+        "checklist": "You can't checklist a path nobody's walked. Premature process just calcifies a design you haven't figured out.",
+        "memory": "Nothing to recall — this is invention, not execution of a known sequence."
+      }
+    },
+    {
+      "q": "You're standing up a brand-new service: CI, monitoring, alerting, secrets, the standard scaffolding.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Repeatable across every new service, and the forgotten piece (no alerts!) bites you only once it's too late. List it.",
+        "memory": "The service you spin up without monitoring is invisible the day it fails. Memory reliably drops the unglamorous steps.",
+        "skip": "Standing up a service half-configured is a latent outage. This is a list task."
+      }
+    },
+    {
+      "q": "A customer on a live call asks a pricing question you answer multiple times a day.",
+      "correct": "memory",
+      "why": {
+        "memory": "Right. Deeply practiced, low-stakes, and conversational. Reaching for a doc mid-sentence would be worse than just answering.",
+        "checklist": "There's no failure mode here worth a checklist — you genuinely know this cold and the cost of a slip is trivial.",
+        "skip": "You're answering from drilled knowledge, which is the memory case — not skipping anything."
+      }
+    },
+    {
+      "q": "You're prepping the deck and materials for a quarterly board meeting.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. High-stakes, recurring, and full of easy-to-forget pieces (financials, prior-action follow-ups, NDAs). List it.",
+        "memory": "The forgotten attachment or stale number is exactly the board-prep miss a checklist catches.",
+        "skip": "Board prep is consequential and recurring. Skipping the list risks an embarrassing gap in front of the people you least want to disappoint."
+      }
+    },
+    {
+      "q": "You're replying to a casual teammate DM about lunch plans.",
+      "correct": "skip",
+      "why": {
+        "skip": "Right. Trivial, conversational, zero stakes. Obviously no list.",
+        "checklist": "If you're checklisting your lunch replies, the system has eaten you.",
+        "memory": "It's small talk — there's no drilled procedure, just type the reply."
+      }
+    },
+    {
+      "q": "You're doing the pre-flight before a large, irreversible database migration.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Consequential, rare, and unforgiving — backups taken, rollback tested, maintenance window posted. List it.",
+        "memory": "The backup you forgot to verify is the one you need. Migrations are precisely where memory betrays you.",
+        "skip": "An irreversible migration with no checklist is how you lose data. Always list it."
+      }
+    },
+    {
+      "q": "You're configuring a payment integration before it goes live and starts moving real money.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Consequential (real money), repeatable pattern, and famously full of edge cases (webhooks, idempotency, test vs live keys). List it.",
+        "memory": "Shipping with the test key — or no webhook signature check — is the classic memory miss that costs real dollars.",
+        "skip": "Money-movement code is the last place to skip a checklist."
+      }
+    },
+    {
+      "q": "You're catching a typo in a Slack message you just sent, and you know the edit shortcut by heart.",
+      "correct": "memory",
+      "why": {
+        "memory": "Right. A drilled, instant, trivial action. Fix it and move on — nothing to look up.",
+        "checklist": "There is no checklist for fixing a typo, and there shouldn't be.",
+        "skip": "You're executing a known reflex, which is the memory case — though honestly it barely matters here."
+      }
+    },
+    {
+      "q": "You're granting someone direct production database access for a one-time investigation.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. \"One-time\" access has a way of becoming permanent — a checklist ensures scope, expiry, and revocation are handled. List it.",
+        "memory": "The access you grant from memory is the access nobody remembers to revoke. That's how standing prod access accumulates.",
+        "skip": "Prod access is a security event even when it's temporary. Don't skip the controls."
+      }
+    },
+    {
+      "q": "You're exploring a new dataset with no specific question yet — just poking around to see what's there.",
+      "correct": "skip",
+      "why": {
+        "skip": "Right. Exploratory analysis is open-ended discovery. A checklist would impose structure on work whose whole point is to find the structure.",
+        "checklist": "You can't checklist a question you haven't formed yet. Save process for the repeatable report, not the exploration.",
+        "memory": "There's nothing drilled to recall — you're investigating, not executing."
+      }
+    },
+    {
+      "q": "You're packing and QA-ing a batch of physical products before they ship to customers.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Repeatable, physical, and a missed item means a return and an angry customer. Manufacturing runs on checklists.",
+        "memory": "The forgotten accessory or unchecked unit is exactly the per-item miss a packing checklist prevents.",
+        "skip": "Shipping defects are consequential and reputation-damaging. List it."
+      }
+    },
+    {
+      "q": "You're doing the on-stage tech check before a conference talk: adapters, slides, demo, audio.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Rare, high-visibility, and dependent on fiddly setup that fails in front of an audience. List it.",
+        "memory": "The dongle you forgot or the demo you didn't reload is the classic talk-day disaster a quick checklist prevents.",
+        "skip": "A failed tech check in front of 300 people is consequential. The list is cheap insurance."
+      }
+    },
+    {
+      "q": "You're running the quarterly disaster-recovery failover drill.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. The drill exists to prove the steps work under pressure — and the steps are exactly what you must not improvise. List it.",
+        "memory": "If you could do DR from memory you wouldn't need the drill. The whole exercise is validating the checklist.",
+        "skip": "Failover is the highest-consequence procedure you have. Skipping the list defeats the point of the drill."
+      }
+    },
+    {
+      "q": "You're reviewing a vendor contract before signing — a flavor of deal you've done several times.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Repeatable, consequential, and easy to overlook a clause (auto-renew, liability cap, data terms). A review checklist catches the standard traps.",
+        "memory": "The auto-renewal clause you skimmed past is the one that bites in 12 months. Memory glosses over the boilerplate.",
+        "skip": "Contracts are binding. Skipping the review checklist is how bad terms slip through."
+      }
+    },
+    {
+      "q": "You're publishing a blog post: links, alt text, meta description, social preview, canonical URL.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Repeatable publish gate with many small, forgettable items that each degrade the post if missed. List it.",
+        "memory": "The broken link or missing alt text is the textbook publish-time miss — small individually, sloppy in aggregate.",
+        "skip": "Publishing is the step that earns the checklist, even though drafting didn't. Don't skip it."
+      }
+    },
+    {
+      "q": "You're re-enabling a feature flag to roll a change out to 100% of users.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. High-blast-radius and order-dependent — metrics watched, rollback ready, stakeholders warned. List it.",
+        "memory": "Flipping to 100% from memory is how a regression hits everyone before anyone's watching the dashboards.",
+        "skip": "A full rollout is consequential. The pre-flip checklist is what keeps it from becoming an incident."
+      }
+    },
+    {
+      "q": "Mid-incident, you need to type a kubectl command you run twenty times a day to scale a deployment.",
+      "correct": "memory",
+      "why": {
+        "memory": "Right. A drilled, everyday command under time pressure. Looking it up would only slow the response. Type it.",
+        "checklist": "The incident runbook covers the diagnosis, not the muscle-memory commands you run constantly. Don't slow down for those.",
+        "skip": "You're executing a trained command, which is the memory case — the broader incident still follows the runbook."
+      }
+    },
+    {
+      "q": "You're writing a quick throwaway script to do a one-time data cleanup you'll never run again.",
+      "correct": "skip",
+      "why": {
+        "skip": "Right. Genuinely one-off and low-stakes. Building process around something you'll do once is wasted effort.",
+        "checklist": "\"Repeatable\" is one of the three tests, and this fails it. A true one-off doesn't earn a list.",
+        "memory": "There's no drilled procedure — it's novel throwaway work. Just be careful and do it."
+      }
+    },
+    {
+      "q": "You're processing a customer refund through the billing system.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Money-movement, repeatable, and easy to botch (wrong amount, wrong account, no record). List it.",
+        "memory": "Refunding the wrong amount or the wrong customer from memory is a real and common error a checklist prevents.",
+        "skip": "Touching customer money is consequential. Don't skip the verification steps."
+      }
+    },
+    {
+      "q": "You're setting up the alerting and SLO thresholds for a service before it carries traffic.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Repeatable, and the gap you leave (no alert on the thing that breaks) is invisible until it breaks. List it.",
+        "memory": "The missing alert is, by definition, the one you didn't think of. A checklist forces the full coverage you'd skip from memory.",
+        "skip": "Unmonitored services fail silently. This is consequential — list it."
+      }
+    },
+    {
+      "q": "You're sketching the architecture for a system you've never designed before, exploring trade-offs.",
+      "correct": "skip",
+      "why": {
+        "skip": "Right. Architecture for a novel system is judgment and exploration. A checklist can't tell you the right trade-off.",
+        "checklist": "Process can review the design later, but the act of <em>inventing</em> it isn't a checklistable sequence.",
+        "memory": "Nothing to recall — you're reasoning from first principles, not executing a known procedure."
+      }
+    },
+    {
+      "q": "You're filing your team's expense reports at the end of the month.",
+      "correct": "checklist",
+      "why": {
+        "checklist": "Right. Repeatable, finance-facing, and full of small required items (receipts, categories, approvals). A short list keeps it clean.",
+        "memory": "The missing receipt or wrong cost center is exactly the expense-filing miss that bounces the whole report back.",
+        "skip": "Expenses are auditable and recurring. Skipping the list means rework when finance kicks it back."
+      }
+    },
+    {
+      "q": "You're walking through emergency shutdown of a system after a security breach, drilled and time-critical.",
+      "correct": "memory",
+      "why": {
+        "memory": "Right. Like aviation's \"memory items\" — the first containment actions are drilled precisely so you execute them instantly under pressure, then turn to the full checklist.",
+        "checklist": "Reading the doc for the first containment steps wastes the seconds an active breach is exploiting. Drill them so you don't have to.",
+        "skip": "You're not skipping the response — you're front-loading the trained actions, then completing the written procedure."
+      }
+    },
+    {
+      "q": "You're hosting a recurring weekly team standup over Slack huddle.",
+      "correct": "skip",
+      "why": {
+        "skip": "Right. Low-stakes and informal. If standup needs a checklist, the meeting is the problem, not the missing list.",
+        "checklist": "Reserve checklists for tasks where a miss has a real cost. A casual standup isn't one.",
+        "memory": "There's no drilled procedure — just run the conversation."
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      /* ── Playful arcade tokens (source of truth: fairpoint-kit/DESIGN.md) ── */
+      --purple: #4A154B;            /* deep anchor — headings, ink-on-light */
+      --purple-electric: #6D28D9;   /* primary interactive */
+      --lime: #84CC16;              /* correct / points */
+      --lime-ink: #3f6212;          /* readable lime text on light */
+      --coral: #FB5D3C;             /* wrong / combo heat */
+      --gold: #ECB22E;              /* legacy accent / streak flame */
+      --ink: #1d1c1d;
+      --paper: #FBFAFF;
+      --card: #ffffff;
+      --muted: #696969;
+      --border: #e6e6e6;
+      --lime-tint: #f1fae3;
+      --coral-tint: #fdece8;
+      --shadow: 4px 4px 0 var(--ink);
+      --shadow-lg: 6px 6px 0 var(--ink);
+      --radius: 14px;
+      --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(109,40,217,0.06), transparent 40%),
+        radial-gradient(circle at 88% 0%, rgba(251,93,60,0.06), transparent 38%),
+        var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .display {
+      font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 44px;
+      font-weight: 700;
+      margin: 8px 0 10px;
+      color: var(--purple);
+      letter-spacing: -0.02em;
+      line-height: 1.02;
+    }
+
+    .thesis {
+      font-size: 19px;
+      color: var(--ink);
+      margin: 0 0 28px;
+    }
+
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin: 40px 0 16px;
+      color: var(--purple);
+      letter-spacing: -0.01em;
+    }
+
+    code {
+      background: #efe9f7;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+    }
+
+    /* ── Explainer cards ── */
+    .explainer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .def {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .def h3 {
+      font-family: "Space Grotesk", sans-serif;
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .def p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .trap {
+      background: #fff7ed;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 14.5px;
+      box-shadow: var(--shadow);
+    }
+    .trap strong { color: var(--coral); }
+
+    /* ── Arcade HUD ── */
+    .hud {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 38px 0 14px;
+      padding: 12px 16px;
+      background: var(--purple);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      color: #fff;
+    }
+    .hud .score-block {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+    .hud .score-label {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #d7c4d8;
+    }
+    .hud .score-value {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .hud .combo {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--coral);
+      color: #fff;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.2s, transform 0.25s var(--bounce);
+      white-space: nowrap;
+    }
+    .hud .combo.show { opacity: 1; transform: scale(1); }
+    .hud .seg {
+      display: flex;
+      gap: 4px;
+      margin-left: auto;
+      flex: 1 1 auto;
+      justify-content: flex-end;
+      max-width: 55%;
+      flex-wrap: wrap;
+    }
+    .hud .seg i {
+      flex: 1 1 6px;
+      max-width: 16px;
+      height: 8px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.22);
+      transition: background 0.25s;
+    }
+    .hud .seg i.done { background: var(--lime); }
+    .hud .seg i.current { background: #fff; }
+
+    /* ── Scenario card ── */
+    .scenario {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-lg);
+    }
+    .scenario.shake { animation: shake 0.4s; }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .scenario .q {
+      font-size: 18px;
+      margin: 0 0 18px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    /* ── Chunky choice buttons ── */
+    .choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .choices button {
+      flex: 1 1 auto;
+      padding: 14px 16px;
+      border: 2px solid var(--ink);
+      background: #fff;
+      border-radius: 12px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.12s var(--bounce), box-shadow 0.12s, background 0.15s;
+    }
+    .choices button:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .choices button:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+    .choices button:focus-visible {
+      outline: 3px solid var(--purple-electric);
+      outline-offset: 2px;
+    }
+    .choices button.correct {
+      background: var(--lime);
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .choices button.wrong {
+      background: var(--coral);
+      color: #fff;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .choices button.reveal-correct {
+      background: var(--lime-tint);
+      color: var(--lime-ink);
+    }
+    .choices button:disabled { cursor: default; }
+
+    /* ── Feedback ── */
+    .feedback {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      border: 2px solid var(--ink);
+      display: none;
+    }
+    .feedback.show { display: block; animation: pop 0.3s var(--bounce); }
+    @keyframes pop {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .feedback.right { background: var(--lime-tint); }
+    .feedback.wrong { background: var(--coral-tint); }
+    .feedback .verdict { font-weight: 700; margin-right: 4px; font-family: "Space Grotesk", sans-serif; }
+
+    /* ── +points popup ── */
+    .points-pop {
+      position: absolute;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--lime-ink);
+      pointer-events: none;
+      animation: floatUp 0.9s ease-out forwards;
+      z-index: 30;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0; }
+      15% { opacity: 1; }
+      100% { transform: translateY(-46px); opacity: 0; }
+    }
+
+    /* ── Nav ── */
+    .nav { display: flex; justify-content: flex-end; margin-top: 16px; }
+    .nav button, .summary button {
+      padding: 12px 26px;
+      background: var(--purple-electric);
+      color: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.12s var(--bounce), box-shadow 0.12s;
+    }
+    .nav button:hover, .summary button:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .nav button:active, .summary button:active {
+      transform: translate(3px, 3px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+
+    /* ── Summary ── */
+    .summary {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .summary .big-score {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 56px;
+      font-weight: 700;
+      color: var(--purple-electric);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      margin: 0 0 4px;
+    }
+    .summary .pct { font-size: 16px; color: var(--muted); margin: 0 0 6px; }
+    .summary .final-score { font-size: 18px; margin: 0 0 10px; }
+    .summary .breakdown { font-size: 14px; color: var(--muted); margin: 0 0 22px; }
+    .summary .grade {
+      display: inline-block;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--lime);
+      margin: 0 0 18px;
+    }
+
+    .submit-cta {
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: #f3eefc;
+      border: 2px dashed var(--purple-electric);
+      border-radius: 12px;
+      font-size: 14px;
+    }
+    .submit-cta a { color: var(--purple-electric); font-weight: 700; text-decoration: none; }
+    .submit-cta a:hover { text-decoration: underline; }
+
+    .takeaways ul { padding-left: 20px; }
+    .takeaways li { margin-bottom: 8px; }
+
+    footer {
+      margin-top: 52px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+    footer .fairpoint { margin-bottom: 6px; }
+    footer .fairpoint a, footer .repo a {
+      color: var(--purple-electric);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    #confetti {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+      display: none;
+    }
+
+    @media (max-width: 540px) {
+      .wrap { padding: 20px 16px 60px; }
+      h1 { font-size: 34px; }
+      .thesis { font-size: 17px; }
+      .explainer { grid-template-columns: 1fr; }
+      .hud .seg { max-width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <main class="wrap">
+    <header>
+      <h1 id="h1"></h1>
+      <p class="thesis" id="thesis"></p>
+    </header>
+
+    <h2 id="explainer-heading"></h2>
+    <div class="explainer" id="explainer"></div>
+    <div class="trap" id="trap"></div>
+
+    <div class="hud" id="hud">
+      <div class="score-block">
+        <span class="score-label">Score</span>
+        <span class="score-value" id="score">0</span>
+      </div>
+      <span class="combo" id="combo">🔥 ×1</span>
+      <div class="seg" id="seg"></div>
+    </div>
+
+    <h2 id="quiz-heading"></h2>
+    <div id="quiz"></div>
+
+    <div class="submit-cta" id="submit-cta"></div>
+
+    <h2>Takeaways</h2>
+    <div class="takeaways"><ul id="takeaways"></ul></div>
+
+    <footer>
+      <div class="fairpoint">More from <a id="cross-promo" href="#" target="_blank" rel="noopener">Fairpoint →</a></div>
+      <span class="repo">A tiny educational app. <a id="repo-link" href="#" target="_blank" rel="noopener">Source on GitHub</a>.</span>
+    </footer>
+  </main>
+
+  <script>
+    // ── Load config ──────────────────────────────────────────────────
+    const CFG = JSON.parse(document.getElementById("site-config").textContent);
+    const SCENARIOS = CFG.scenarios;
+    const CHOICES = CFG.choices;
+    const POINTS = CFG.pointsPerCorrect ?? 100;
+    const COMBO_STEP = CFG.comboStep ?? 1;
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[c]);
+    }
+    function accentVar(a) { return a && a.startsWith("--") ? `var(${a})` : (a || "var(--ink)"); }
+
+    // ── Static chrome from config ────────────────────────────────────
+    document.title = CFG.title;
+    document.querySelector('meta[name="description"]').setAttribute("content", CFG.metaDescription || "");
+    document.getElementById("h1").textContent = CFG.h1;
+    document.getElementById("thesis").innerHTML = CFG.thesis;                 // trusted (author copy)
+    document.getElementById("explainer-heading").textContent = CFG.explainerHeading || "The 30-second explainer";
+    document.getElementById("trap").innerHTML = CFG.trap;                     // trusted
+    document.getElementById("quiz-heading").textContent = CFG.quizHeading || "Quiz";
+
+    document.getElementById("explainer").replaceChildren(...(CFG.explainer || []).map(e => {
+      const div = document.createElement("div");
+      div.className = "def";
+      const h3 = document.createElement("h3");
+      h3.textContent = e.h3;
+      h3.style.color = accentVar(e.accent);
+      const p = document.createElement("p");
+      p.innerHTML = e.body;                                                   // trusted
+      div.append(h3, p);
+      return div;
+    }));
+
+    document.getElementById("takeaways").replaceChildren(...(CFG.takeaways || []).map(t => {
+      const li = document.createElement("li");
+      li.innerHTML = t;                                                       // trusted
+      return li;
+    }));
+
+    if (CFG.footer?.repoUrl) {
+      const contribUrl = CFG.footer.repoUrl.replace(/\/$/, "") + "/blob/main/CONTRIBUTING.md";
+      document.getElementById("submit-cta").innerHTML =
+        `Got a good scenario? <a href="${escapeHtml(contribUrl)}" target="_blank" rel="noopener">Submit one as a PR →</a>`;
+      document.getElementById("repo-link").href = CFG.footer.repoUrl;
+    }
+    if (CFG.footer?.crossPromo) document.getElementById("cross-promo").href = CFG.footer.crossPromo;
+
+    // ── Per-choice accent colors (generated, not hard-coded selectors) ──
+    const styleEl = document.createElement("style");
+    styleEl.textContent = CHOICES.map(c =>
+      `.choices button[data-choice="${c.key}"]{color:${accentVar(c.accent)};}` +
+      `.choices button[data-choice="${c.key}"].correct,` +
+      `.choices button[data-choice="${c.key}"].wrong{color:inherit;}`
+    ).join("\n");
+    document.head.appendChild(styleEl);
+
+    // ── State ────────────────────────────────────────────────────────
+    const quizEl = document.getElementById("quiz");
+    const scoreEl = document.getElementById("score");
+    const comboEl = document.getElementById("combo");
+    const segEl = document.getElementById("seg");
+    const hudEl = document.getElementById("hud");
+
+    let order = [], idx = 0, correct = 0, score = 0, streak = 0, byCorrect = {};
+
+    function freshTally() { return Object.fromEntries(CHOICES.map(c => [c.key, 0])); }
+    function shuffle(a) {
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildSegments() {
+      segEl.replaceChildren(...SCENARIOS.map(() => document.createElement("i")));
+    }
+    function updateSegments() {
+      [...segEl.children].forEach((s, i) => {
+        s.className = i < idx ? "done" : (i === idx ? "current" : "");
+      });
+    }
+    function setCombo() {
+      const mult = comboMultiplier();
+      if (streak >= 2) {
+        comboEl.textContent = `🔥 ×${mult}`;
+        comboEl.classList.add("show");
+      } else {
+        comboEl.classList.remove("show");
+      }
+    }
+    function comboMultiplier() { return Math.max(1, 1 + (streak - 1) * COMBO_STEP); }
+
+    function animateScore(to) {
+      const from = parseInt(scoreEl.textContent.replace(/\D/g, ""), 10) || 0;
+      const start = performance.now(), dur = 500;
+      function tick(now) {
+        const p = Math.min(1, (now - start) / dur);
+        scoreEl.textContent = Math.round(from + (to - from) * p).toLocaleString();
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function startQuiz() {
+      order = shuffle([...Array(SCENARIOS.length).keys()]);
+      idx = 0; correct = 0; score = 0; streak = 0; byCorrect = freshTally();
+      scoreEl.textContent = "0";
+      comboEl.classList.remove("show");
+      buildSegments();
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      updateSegments();
+      const s = SCENARIOS[order[idx]];
+      const last = idx === SCENARIOS.length - 1;
+      const card = document.createElement("div");
+      card.className = "scenario";
+      card.style.position = "relative";
+
+      const choiceBtns = CHOICES.map(c =>
+        `<button data-choice="${escapeHtml(c.key)}">${escapeHtml(c.label)}</button>`
+      ).join("");
+
+      card.innerHTML = `
+        <p class="q">${escapeHtml(s.q)}</p>
+        <div class="choices">${choiceBtns}</div>
+        <div class="feedback"></div>
+        <div class="nav" style="display:none"><button id="next-btn">${last ? "See results →" : "Next →"}</button></div>
+      `;
+
+      const buttons = card.querySelectorAll(".choices button");
+      const feedback = card.querySelector(".feedback");
+      const nav = card.querySelector(".nav");
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const choice = btn.dataset.choice;
+          const isRight = choice === s.correct;
+          buttons.forEach(b => b.disabled = true);
+
+          if (isRight) {
+            btn.classList.add("correct");
+            correct++; streak++; byCorrect[s.correct]++;
+            const gained = POINTS * comboMultiplier();
+            score += gained;
+            animateScore(score);
+            setCombo();
+            popPoints(btn, gained);
+          } else {
+            btn.classList.add("wrong");
+            streak = 0;
+            setCombo();
+            card.classList.add("shake");
+            setTimeout(() => card.classList.remove("shake"), 400);
+            const rightBtn = card.querySelector(`button[data-choice="${CSS.escape(s.correct)}"]`);
+            if (rightBtn) rightBtn.classList.add("reveal-correct");
+          }
+
+          feedback.classList.add("show", isRight ? "right" : "wrong");
+          feedback.innerHTML = `<span class="verdict">${isRight ? "✓ Correct." : "✗ Not quite."}</span>${s.why[choice]}`; // trusted
+          nav.style.display = "flex";
+        });
+      });
+
+      card.querySelector("#next-btn").addEventListener("click", () => {
+        idx++;
+        if (idx >= SCENARIOS.length) renderSummary();
+        else { renderQuestion(); scrollToQuiz(); }
+      });
+
+      quizEl.replaceChildren(card);
+    }
+
+    function popPoints(btn, amount) {
+      const card = btn.closest(".scenario");
+      const pop = document.createElement("div");
+      pop.className = "points-pop";
+      pop.textContent = `+${amount.toLocaleString()}`;
+      pop.style.left = (btn.offsetLeft + btn.offsetWidth / 2 - 20) + "px";
+      pop.style.top = (btn.offsetTop - 10) + "px";
+      card.appendChild(pop);
+      setTimeout(() => pop.remove(), 900);
+    }
+
+    function gradeFor(pct) {
+      if (pct >= 90) return { label: "Slack sensei 🥷", bg: "var(--lime)" };
+      if (pct >= 70) return { label: "Solid etiquette ✓", bg: "var(--lime)" };
+      if (pct >= 50) return { label: "Getting there", bg: "var(--gold)" };
+      return { label: "Room to grow", bg: "var(--coral)" };
+    }
+
+    function renderSummary() {
+      updateSegments();
+      [...segEl.children].forEach(s => s.className = "done");
+      const pct = Math.round((correct / SCENARIOS.length) * 100);
+      const grade = gradeFor(pct);
+      const breakdown = CHOICES
+        .map(c => `${(CFG.breakdownLabels?.[c.key]) || c.label}: ${byCorrect[c.key]}`)
+        .join(" · ");
+
+      const card = document.createElement("div");
+      card.className = "summary";
+      card.innerHTML = `
+        <div class="big-score" id="sum-score">0</div>
+        <p class="pct">points · ${pct}% correct</p>
+        <span class="grade" style="background:${grade.bg}">${grade.label}</span>
+        <p class="final-score">You got <strong>${correct}</strong> of ${SCENARIOS.length} right.</p>
+        <p class="breakdown">Correct by choice — ${escapeHtml(breakdown)}</p>
+        <button id="restart-btn">Play again ↺</button>
+      `;
+      quizEl.replaceChildren(card);
+
+      // count-up the final score
+      const target = score, el = card.querySelector("#sum-score");
+      const start = performance.now(), dur = 900;
+      (function tick(now) {
+        const p = Math.min(1, (now - start) / dur);
+        el.textContent = Math.round(target * p).toLocaleString();
+        if (p < 1) requestAnimationFrame(tick);
+      })(performance.now());
+
+      card.querySelector("#restart-btn").addEventListener("click", () => { startQuiz(); scrollToQuiz(); });
+      if (pct >= 70) fireConfetti();
+    }
+
+    function scrollToQuiz() {
+      window.scrollTo({ top: hudEl.offsetTop - 8, behavior: "smooth" });
+    }
+
+    // ── Tiny dependency-free confetti ────────────────────────────────
+    function fireConfetti() {
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      const dpr = window.devicePixelRatio || 1;
+      canvas.style.display = "block";
+      canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+      ctx.scale(dpr, dpr);
+      const colors = ["#6D28D9", "#84CC16", "#FB5D3C", "#ECB22E", "#4A154B"];
+      const parts = Array.from({ length: 130 }, () => ({
+        x: innerWidth / 2, y: innerHeight / 3,
+        vx: (Math.random() - 0.5) * 14, vy: Math.random() * -12 - 4,
+        s: Math.random() * 7 + 4, c: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3
+      }));
+      const t0 = performance.now();
+      (function frame(now) {
+        const elapsed = now - t0;
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        parts.forEach(p => {
+          p.vy += 0.32; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6);
+          ctx.restore();
+        });
+        if (elapsed < 2600) requestAnimationFrame(frame);
+        else { ctx.clearRect(0, 0, innerWidth, innerHeight); canvas.style.display = "none"; }
+      })(t0);
+    }
+
+    // ── Keyboard support: 1..9 to answer, Enter to advance ───────────
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const next = document.getElementById("next-btn");
+        if (next && next.offsetParent !== null) { next.click(); return; }
+        const restart = document.getElementById("restart-btn");
+        if (restart) restart.click();
+        return;
+      }
+      const n = parseInt(e.key, 10);
+      if (n >= 1 && n <= CHOICES.length) {
+        const btns = quizEl.querySelectorAll(".choices button");
+        if (btns[n - 1] && !btns[n - 1].disabled) btns[n - 1].click();
+      }
+    });
+
+    startQuiz();
+  </script>
+</body>
+</html>
